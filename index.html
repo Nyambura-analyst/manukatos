@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manukato Vine – Arabian & Designer Perfume Oils</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --gold-dark: #8B6914;
+    --ink: #1A1209;
+    --cream: #FAF6EE;
+    --warm-white: #FDF9F3;
+    --muted: #7A6A52;
+    --border: rgba(201,168,76,0.25);
+    --shadow: 0 8px 48px rgba(26,18,9,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--warm-white);
+    color: var(--ink);
+    font-weight: 300;
+  }
+
+  /* ── CART BADGE ── */
+  #cart-icon {
+    position: fixed;
+    top: 24px; right: 28px;
+    z-index: 1000;
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    border-radius: 50%;
+    width: 48px; height: 48px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+    transition: transform 0.2s;
+  }
+  #cart-icon:hover { transform: scale(1.08); }
+  #cart-count {
+    position: absolute;
+    top: -4px; right: -4px;
+    background: var(--ink);
+    color: var(--gold);
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    font-size: 11px;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 900;
+    background: rgba(250,246,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 72px;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  nav ul { list-style: none; display: flex; gap: 36px; }
+  nav ul a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 24px;
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(circle at 80% 30%, rgba(201,168,76,0.06) 0%, transparent 50%);
+  }
+  .hero-ornament {
+    position: absolute;
+    font-size: 320px;
+    opacity: 0.03;
+    font-family: 'Cormorant Garamond', serif;
+    user-select: none;
+    color: var(--gold);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    letter-spacing: -20px;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 680px; }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 88px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(250,246,238,0.55);
+    letter-spacing: 0.05em;
+    margin-bottom: 48px;
+    line-height: 1.8;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    padding: 16px 40px;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold);
+    background: transparent;
+    padding: 15px 36px;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin-left: 16px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 48px; }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--gold-dark); }
+  .section-desc {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 480px;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-strip {
+    background: var(--gold);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-block;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee-inner span {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 0 40px;
+    font-weight: 500;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── CATEGORIES ── */
+  .categories { background: var(--cream); }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .cat-card {
+    background: var(--ink);
+    padding: 60px 40px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .cat-card:hover { transform: scale(1.02); }
+  .cat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.12) 0%, transparent 70%);
+    transition: opacity 0.3s;
+  }
+  .cat-card:hover::before { opacity: 2; }
+  .cat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    color: rgba(201,168,76,0.15);
+    position: absolute;
+    top: 20px; right: 30px;
+    line-height: 1;
+  }
+  .cat-icon { font-size: 32px; margin-bottom: 24px; }
+  .cat-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+  .cat-desc { font-size: 13px; color: rgba(250,246,238,0.5); line-height: 1.7; }
+
+  /* ── PRODUCTS ── */
+  .products-section { background: var(--warm-white); }
+  .filter-bar {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin: 40px 0 48px;
+  }
+  .filter-btn {
+    padding: 9px 22px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink);
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 32px;
+  }
+  .product-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: box-shadow 0.3s, transform 0.2s;
+    position: relative;
+  }
+  .product-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-4px);
+  }
+  .product-img {
+    height: 260px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 72px;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .product-badge {
+    position: absolute;
+    top: 16px; left: 16px;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+  }
+  .product-info { padding: 24px; }
+  .product-category {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .product-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .product-price span {
+    font-size: 13px;
+    font-family: 'Jost', sans-serif;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .add-btn {
+    width: 40px; height: 40px;
+    background: var(--ink);
+    border: none;
+    color: var(--gold);
+    font-size: 22px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+    font-weight: 300;
+  }
+  .add-btn:hover { background: var(--gold); color: var(--ink); }
+
+  /* ── ABOUT STRIP ── */
+  .about-strip {
+    background: var(--ink);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    min-height: 500px;
+    align-items: stretch;
+  }
+  .about-visual {
+    background:
+      radial-gradient(circle at 40% 60%, rgba(201,168,76,0.15) 0%, transparent 70%),
+      var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 140px;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-text {
+    padding: 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .about-text .section-label { color: var(--gold); }
+  .about-text .section-title { color: var(--cream); }
+  .about-text .section-desc { color: rgba(250,246,238,0.55); }
+  .about-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .fact-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .fact-label { font-size: 12px; color: rgba(250,246,238,0.45); letter-spacing: 0.1em; margin-top: 4px; }
+
+  /* ── HOW IT WORKS ── */
+  .how-section { background: var(--cream); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 48px;
+    margin-top: 60px;
+  }
+  .step { text-align: center; }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    opacity: 0.4;
+    margin-bottom: 16px;
+  }
+  .step-icon { font-size: 32px; margin-bottom: 16px; }
+  .step h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 12px;
+  }
+  .step p { font-size: 13px; color: var(--muted); line-height: 1.75; }
+
+  /* ── CART DRAWER ── */
+  .drawer-overlay {
+    position: fixed; inset: 0;
+    background: rgba(26,18,9,0.6);
+    z-index: 1100;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .drawer-overlay.open { opacity: 1; pointer-events: all; }
+  .drawer {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: 420px;
+    background: var(--warm-white);
+    z-index: 1200;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    display: flex; flex-direction: column;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-header {
+    padding: 28px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .drawer-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+  }
+  .drawer-close {
+    background: none; border: none;
+    font-size: 24px; cursor: pointer;
+    color: var(--muted);
+  }
+  .drawer-items { flex: 1; overflow-y: auto; padding: 24px 32px; }
+  .cart-item {
+    display: flex; gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cart-item-img {
+    width: 72px; height: 72px;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+  .cart-item-cat { font-size: 11px; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 8px; }
+  .cart-item-qty {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .qty-btn {
+    width: 28px; height: 28px;
+    border: 1px solid var(--border);
+    background: none;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .qty-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  .qty-num { font-size: 14px; min-width: 20px; text-align: center; }
+  .cart-item-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    align-self: flex-start;
+  }
+  .drawer-footer {
+    padding: 24px 32px;
+    border-top: 1px solid var(--border);
+    background: var(--cream);
+  }
+  .subtotal-row {
+    display: flex; justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 20px;
+  }
+  .subtotal-label { font-size: 13px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+  .subtotal-amt {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+  }
+  .checkout-btn {
+    width: 100%;
+    background: #006633;
+    color: #fff;
+    border: none;
+    padding: 18px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    transition: background 0.2s;
+  }
+  .checkout-btn:hover { background: #004d26; }
+  .mpesa-logo {
+    background: #fff;
+    color: #006633;
+    font-weight: 700;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+  }
+  .empty-cart {
+    text-align: center;
+    padding: 60px 0;
+    color: var(--muted);
+  }
+  .empty-cart .empty-icon { font-size: 48px; margin-bottom: 16px; }
+  .empty-cart p { font-size: 14px; }
+
+  /* ── CHECKOUT MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(26,18,9,0.75);
+    z-index: 1500;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+    padding: 24px;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--warm-white);
+    width: 100%; max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 40px;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    background: none; border: none;
+    font-size: 22px; cursor: pointer; color: var(--muted);
+  }
+  .modal h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 300;
+    margin-bottom: 8px;
+  }
+  .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 32px; line-height: 1.6; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 14px 16px;
+    font-family: 'Jost', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--gold);
+  }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .order-summary {
+    background: var(--cream);
+    padding: 20px;
+    margin: 24px 0;
+    border-left: 3px solid var(--gold);
+  }
+  .order-summary h4 {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .order-line {
+    display: flex; justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .order-total {
+    display: flex; justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+  }
+  .mpesa-section {
+    background: #f0faf4;
+    border: 1px solid #b2dfcc;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  .mpesa-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 12px;
+  }
+  .mpesa-badge {
+    background: #006633;
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 4px 10px;
+    letter-spacing: 0.05em;
+  }
+  .mpesa-text { font-size: 13px; color: #004d26; line-height: 1.65; }
+  .pay-btn {
+    width: 100%;
+    background: #006633;
+    color: #fff;
+    border: none;
+    padding: 18px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .pay-btn:hover { background: #004d26; }
+  .pay-btn:disabled { background: #999; cursor: not-allowed; }
+
+  /* ── SUCCESS ── */
+  .success-state { text-align: center; padding: 20px 0; }
+  .success-icon { font-size: 56px; margin-bottom: 16px; }
+  .success-state h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 300;
+    margin-bottom: 12px;
+    color: #006633;
+  }
+  .success-state p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .order-ref {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 12px 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    letter-spacing: 0.1em;
+    margin: 20px auto;
+    display: inline-block;
+    color: var(--gold-dark);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 80px 48px 40px;
+    color: rgba(250,246,238,0.5);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 48px;
+    margin-bottom: 60px;
+  }
+  .footer-brand h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+  .footer-brand h3 span { color: var(--gold); }
+  .footer-brand p { font-size: 13px; line-height: 1.8; max-width: 280px; }
+  footer h4 {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 10px; }
+  footer ul a { color: rgba(250,246,238,0.5); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  footer ul a:hover { color: var(--gold); }
+  .footer-contact p { font-size: 13px; line-height: 2; }
+  .footer-contact a { color: var(--gold); text-decoration: none; }
+  .footer-bottom {
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding-top: 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px;
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 32px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--ink);
+    color: var(--gold);
+    padding: 14px 28px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    border-left: 3px solid var(--gold);
+    z-index: 2000;
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── LOADING ── */
+  .loader {
+    display: inline-block;
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    vertical-align: middle;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    nav ul { display: none; }
+    section { padding: 64px 20px; }
+    .about-strip { grid-template-columns: 1fr; }
+    .about-visual { height: 200px; }
+    .about-text { padding: 48px 24px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .drawer { width: 100%; }
+    footer { padding: 60px 20px 32px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    #cart-icon { top: 16px; right: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CART ICON -->
+<button id="cart-icon" onclick="openDrawer()">
+  🛒
+  <div id="cart-count" style="display:none">0</div>
+</button>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Manukato <span>Vine</span></a>
+  <ul>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#how">How to Order</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-ornament">✦</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Nairobi · Est. 2024 · Premium Fragrance Oils</p>
+    <h1>The Art of<br><em>Rare Fragrance</em></h1>
+    <p class="hero-sub">Curated Arabian oud blends & designer-inspired oils.<br>Long-lasting, alcohol-free, and crafted for the discerning.</p>
+    <a href="#shop" class="btn-primary">Explore Collection</a>
+    <a href="#how" class="btn-outline">How to Order</a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Arabian Oud</span><span>✦</span>
+    <span>Designer Oils</span><span>✦</span>
+    <span>Free Delivery within Nairobi</span><span>✦</span>
+    <!--<span>Lipa na M-Pesa</span><span>✦</span>-->
+    <span>Long-Lasting Fragrance</span><span>✦</span>
+    <span>100% Alcohol-Free</span><span>✦</span>
+    <span>Arabian Oud</span><span>✦</span>
+    <span>Designer Oils</span><span>✦</span>
+    <span>Free Delivery within Nairobi</span><span>✦</span>
+    <!--<span>Lipa na M-Pesa</span><span>✦</span>//-->
+    <span>Long-Lasting Fragrance</span><span>✦</span>
+    <span>100% Alcohol-Free</span><span>✦</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <p class="section-label">Our Collections</p>
+  <h2 class="section-title">Two Worlds of <em>Fragrance</em></h2>
+  <div class="cat-grid">
+    <div class="cat-card" onclick="filterProducts('arabian')">
+      <div class="cat-icon">🕌</div>
+      <h3 class="cat-name">Arabian Oud</h3>
+      <p class="cat-desc">Ancient resinous oud, musk, amber and rose. The soul of the Middle East distilled into pure oil.</p>
+    </div>
+    <div class="cat-card" onclick="filterProducts('designer')">
+
+      <div class="cat-icon">💎</div>
+      <h3 class="cat-name">Designer Inspired</h3>
+      <p class="cat-desc">Faithful interpretations of the world's most coveted luxury fragrances — without the luxury price tag.</p>
+    </div>
+    <div class="cat-card" onclick="filterProducts('unisex')">
+
+      <div class="cat-icon">⚖️</div>
+      <h3 class="cat-name">Unisex Blends</h3>
+      <p class="cat-desc">Gender-fluid compositions that transcend boundaries — woody, aquatic, and oriental fusions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="shop">
+  <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+    <div>
+      <p class="section-label">Shop</p>
+      <h2 class="section-title">Our <em>Bestsellers</em></h2>
+    </div>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('arabian', this)">Arabian Oud</button>
+    <button class="filter-btn" onclick="filterProducts('designer', this)">Designer</button>
+    <button class="filter-btn" onclick="filterProducts('unisex', this)">Unisex</button>
+  </div>
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<!-- ABOUT -->
+<div class="about-strip" id="about">
+  <div class="about-visual">🫙</div>
+  <div class="about-text">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">Born in <em>Nairobi,</em><br>Rooted in Arabia</h2>
+    <p class="section-desc" style="color:rgba(250,246,238,0.55)">Manukato Vine was born from a love of authentic fragrance. We source the finest oud chips, rose absolutes, and musk blends directly from Arabian perfumers and craft oils that honour the ancient tradition of attar.</p>
+    <div class="about-facts">
+      <div>
+        <div class="fact-num">80+</div>
+        <div class="fact-label">Unique Scents</div>
+      </div>
+      <div>
+        <div class="fact-num">100%</div>
+        <div class="fact-label">Alcohol-Free</div>
+      </div>
+      <div>
+        <div class="fact-num">5★</div>
+        <div class="fact-label">Customer Rating</div>
+      </div>
+      <div>
+        <div class="fact-num">24h</div>
+        <div class="fact-label">Nairobi Delivery</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <p class="section-label">Process</p>
+  <h2 class="section-title">Order in <em>Minutes</em></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-icon">🛍️</div>
+      <h4>Browse & Add</h4>
+      <p>Explore our collection and add your favourite oils to cart. Choose your preferred size — 6ml, 12ml, or 30ml.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-icon">📋</div>
+      <h4>Place Order</h4>
+      <p>Fill in your name, delivery address within Nairobi, and M-Pesa phone number.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-icon">📲</div>
+      <h4>Pay via M-Pesa</h4>
+      <p>You'll receive an STK push on your phone. Confirm your PIN to complete payment securely.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-icon">🏠</div>
+      <h4>Receive Delivery</h4>
+      <p>Your order is packed and dispatched. Delivery within Nairobi in 24 hours or same day for CBD orders.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Manukato <span>Vine</span></h3>
+      <p>Premium Arabian and designer perfume oils, lovingly curated and delivered across Nairobi. Fragrance is memory — let us make yours unforgettable.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#shop">Arabian Oud</a></li>
+        <li><a href="#shop">Designer Oils</a></li>
+        <li><a href="#shop">Unisex Blends</a></li>
+        <li><a href="#shop">Gift Sets</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Info</h4>
+      <ul>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#how">How to Order</a></li>
+        <li><a href="#">Delivery Policy</a></li>
+        <li><a href="#">Returns</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact Us</h4>
+      <p>📍 Nairobi, Kenya</p>
+      <p>📞 <a href="tel:+254700000000">+254 700 000 000</a></p>
+      <p>✉️ <a href="mailto:hello@manukatovine.co.ke">hello@manukatovine.co.ke</a></p>
+      <p style="margin-top:12px">📲 WhatsApp orders welcome</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Manukato Vine. All rights reserved.</p>
+    <p>🔒 Secure payments via M-Pesa Daraja API</p>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <h2 class="drawer-title">Your Cart</h2>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-footer" id="drawerFooter" style="display:none">
+    <div class="subtotal-row">
+      <span class="subtotal-label">Total</span>
+      <span class="subtotal-amt" id="subtotal">KES 0</span>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">
+      Proceed to Checkout
+      <span class="mpesa-logo">M-PESA</span>
+    </button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="modal" id="checkoutModal">
+    <button class="modal-close" onclick="closeCheckout()">✕</button>
+    <div id="checkoutForm">
+      <h2>Complete Your Order</h2>
+      <p class="modal-sub">Fill in your details and pay securely via M-Pesa. You'll receive a payment prompt on your phone.</p>
+
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="cust-name" placeholder="e.g. Amina Wanjiku" />
+      </div>
+      <div class="form-group">
+        <label>Phone Number (M-Pesa)</label>
+        <input type="tel" id="cust-phone" placeholder="07XX XXX XXX" />
+      </div>
+      <div class="form-group">
+        <label>Delivery Address</label>
+        <textarea id="cust-address" placeholder="Street, Area, Nairobi"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Nearest Landmark (optional)</label>
+        <input type="text" id="cust-landmark" placeholder="e.g. Opposite Junction Mall" />
+      </div>
+      <div class="form-group">
+        <label>Order Notes (optional)</label>
+        <textarea id="cust-notes" placeholder="Any special instructions..."></textarea>
+      </div>
+
+      <div class="order-summary" id="modal-summary"></div>
+
+      <div class="mpesa-section">
+        <div class="mpesa-header">
+          <span class="mpesa-badge">M-PESA</span>
+          <strong style="font-size:14px; color:#004d26">Lipa na M-Pesa</strong>
+        </div>
+        <p class="mpesa-text">After clicking "Pay Now", you'll receive an M-Pesa STK push prompt on <strong id="phone-preview">your phone</strong>. Enter your M-Pesa PIN to confirm. Do not close this window.</p>
+      </div>
+
+      <button class="pay-btn" id="payBtn" onclick="initiatePayment()">
+        <span>Pay Now</span>
+        <span class="mpesa-logo" style="background:#fff; color:#006633">M-PESA</span>
+      </button>
+    </div>
+
+    <div id="paymentStatus" style="display:none">
+      <div style="text-align:center; padding:40px 0;">
+        <div style="font-size:48px; margin-bottom:20px">📲</div>
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:300; margin-bottom:12px">Check your phone</h3>
+        <p style="font-size:14px; color:var(--muted); line-height:1.7; margin-bottom:20px">We've sent an M-Pesa payment request to <strong id="stkPhone"></strong>.<br>Enter your PIN to complete the order.</p>
+        <div class="loader" style="width:32px; height:32px; margin:0 auto 20px;"></div>
+        <p style="font-size:12px; color:var(--muted)">Waiting for payment confirmation...</p>
+      </div>
+    </div>
+
+    <div id="paymentSuccess" style="display:none" class="success-state">
+      <div class="success-icon">✅</div>
+      <h3>Order Confirmed!</h3>
+      <p>Thank you for your order. Payment received successfully via M-Pesa.</p>
+      <div class="order-ref" id="orderRef">MV-000000</div>
+      <p style="font-size:13px; color:var(--muted); margin-top:8px">We'll send a confirmation to your WhatsApp and deliver within 24 hours.</p>
+      <button class="btn-primary" onclick="closeAll()" style="margin-top:28px">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS = [
+  { id:1, name:'Oud Al Shams', category:'arabian', badge:'Bestseller', price:1800, size:'12ml', icon:'🫙', desc:'Warm solar oud with amber and sandalwood. The scent of golden Omani deserts.' },
+  { id:2, name:'Black Musk Royal', category:'arabian', badge:'New', price:1500, size:'12ml', icon:'🌑', desc:'Deep black musk layered with woody oud and saffron. Mysterious and enduring.' },
+  { id:3, name:'Rose Taifi', category:'arabian', badge:null, price:2200, size:'12ml', icon:'🌹', desc:'Pure Taifi rose absolute with hints of oud and white musk. Romantic and opulent.' },
+  { id:4, name:'Noir Pour Homme', category:'designer', badge:'Popular', price:1600, size:'12ml', icon:'🧴', desc:'Inspired by Dior Sauvage — fresh ambroxan, bergamot, and pepper. Bold masculinity.' },
+  { id:5, name:'Velvet Orchid', category:'designer', badge:null, price:1700, size:'12ml', icon:'💜', desc:'Inspired by Tom Ford Velvet Orchid — rum, honey, and vanilla orchid blooms.' },
+  { id:6, name:'Baccarat Rouge', category:'designer', badge:'Top Pick', price:2500, size:'12ml', icon:'🔴', desc:'Inspired by Baccarat Rouge 540 — jasmine, saffron, and cedar on a red amber base.' },
+  { id:7, name:'Aqua Verde', category:'unisex', badge:null, price:1400, size:'12ml', icon:'🌊', desc:'Fresh marine accord with green fig and white cedar. Clean and effortless.' },
+  { id:8, name:'Amber Suede', category:'unisex', badge:'New', price:1900, size:'12ml', icon:'🟤', desc:'Warm suede, tonka bean, and amber resin. Comfort in a bottle.' },
+];
+
+let cart = [];
+let currentFilter = 'all';
+
+function renderProducts(filter = 'all') {
+  const grid = document.getElementById('products-grid');
+  const filtered = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card">
+      <div class="product-img">
+        <span style="font-size:72px">${p.icon}</span>
+        ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+      </div>
+      <div class="product-info">
+        <p class="product-category">${p.category === 'arabian' ? 'Arabian Oud' : p.category === 'designer' ? 'Designer Inspired' : 'Unisex'}</p>
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-desc">${p.desc}</p>
+        <div class="product-footer">
+          <div class="product-price">KES ${p.price.toLocaleString()} <span>/ ${p.size}</span></div>
+          <button class="add-btn" onclick="addToCart(${p.id})" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderProducts(cat);
+  document.getElementById('shop').scrollIntoView({ behavior:'smooth' });
+}
+
+function addToCart(id) {
+  const product = PRODUCTS.find(p => p.id === id);
+  const existing = cart.find(i => i.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+  updateCartUI();
+  showToast(`${product.name} added to cart`);
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+  const countEl = document.getElementById('cart-count');
+  countEl.textContent = count;
+  countEl.style.display = count > 0 ? 'flex' : 'none';
+  renderDrawer();
+}
+
+function renderDrawer() {
+  const items = document.getElementById('drawerItems');
+  const footer = document.getElementById('drawerFooter');
+  if (cart.length === 0) {
+    items.innerHTML = `<div class="empty-cart"><div class="empty-icon">🫙</div><p>Your cart is empty.<br>Explore our collection above.</p></div>`;
+    footer.style.display = 'none';
+    return;
+  }
+  items.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-img">${item.icon}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-cat">${item.category}</div>
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+        </div>
+      </div>
+      <div class="cart-item-price">KES ${(item.price * item.qty).toLocaleString()}</div>
+    </div>
+  `).join('');
+  footer.style.display = 'block';
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  document.getElementById('subtotal').textContent = `KES ${total.toLocaleString()}`;
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+  updateCartUI();
+}
+
+function openDrawer() {
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('drawerOverlay').classList.add('open');
+}
+function closeDrawer() {
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('drawerOverlay').classList.remove('open');
+}
+
+function openCheckout() {
+  closeDrawer();
+  renderModalSummary();
+  document.getElementById('checkoutOverlay').classList.add('open');
+}
+function closeCheckout() {
+  document.getElementById('checkoutOverlay').classList.remove('open');
+  resetCheckoutForm();
+}
+function closeAll() {
+  closeCheckout();
+  cart = [];
+  updateCartUI();
+}
+
+function renderModalSummary() {
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const delivery = 200;
+  const grand = total + delivery;
+  document.getElementById('modal-summary').innerHTML = `
+    <h4>Order Summary</h4>
+    ${cart.map(i => `<div class="order-line"><span>${i.name} × ${i.qty}</span><span>KES ${(i.price*i.qty).toLocaleString()}</span></div>`).join('')}
+    <div class="order-line"><span>Delivery (Nairobi)</span><span>KES ${delivery.toLocaleString()}</span></div>
+    <div class="order-total"><span>Total</span><span>KES ${grand.toLocaleString()}</span></div>
+  `;
+}
+
+document.getElementById('cust-phone').addEventListener('input', function() {
+  const val = this.value.trim();
+  document.getElementById('phone-preview').textContent = val || 'your phone';
+});
+
+function initiatePayment() {
+  const name = document.getElementById('cust-name').value.trim();
+  const phone = document.getElementById('cust-phone').value.trim();
+  const address = document.getElementById('cust-address').value.trim();
+  if (!name || !phone || !address) {
+    showToast('Please fill in all required fields');
+    return;
+  }
+  const phoneRegex = /^(07|01|2547|2541)\d{8}$|^\+?254\d{9}$/;
+  if (!phoneRegex.test(phone.replace(/\s/g,''))) {
+    showToast('Please enter a valid Kenyan phone number');
+    return;
+  }
+
+  // Show STK push state
+  document.getElementById('checkoutForm').style.display = 'none';
+  document.getElementById('paymentStatus').style.display = 'block';
+  document.getElementById('stkPhone').textContent = phone;
+
+  // Simulate M-Pesa STK push (in production, call Daraja API here)
+  // Real implementation: POST to /api/mpesa/stk-push with {phone, amount, reference}
+  simulateMpesaPayment(phone);
+}
+
+function simulateMpesaPayment(phone) {
+  // In production, replace this with actual Daraja API call:
+  // const total = cart.reduce((s,i) => s + i.price * i.qty, 0) + 200;
+  // fetch('/api/mpesa/stk-push', {
+  //   method: 'POST',
+  //   headers: {'Content-Type':'application/json'},
+  //   body: JSON.stringify({ phone, amount: total, reference: 'MANUKATOVINE' })
+  // })
+  // Then poll /api/mpesa/check-payment?checkoutRequestId=...
+  // until status is 'SUCCESS' or 'FAILED'
+
+  setTimeout(() => {
+    const ref = 'MV-' + Math.floor(100000 + Math.random() * 900000);
+    document.getElementById('paymentStatus').style.display = 'none';
+    document.getElementById('paymentSuccess').style.display = 'block';
+    document.getElementById('orderRef').textContent = ref;
+  }, 5000);
+}
+
+function resetCheckoutForm() {
+  document.getElementById('checkoutForm').style.display = 'block';
+  document.getElementById('paymentStatus').style.display = 'none';
+  document.getElementById('paymentSuccess').style.display = 'none';
+  ['cust-name','cust-phone','cust-address','cust-landmark','cust-notes'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior:'smooth' }); }
+  });
+});
+
+// Init
+renderProducts();
+</script>
+</body>
+</html>
